@@ -1,0 +1,171 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a0a1e 0%, #2d0b2d 50%, #0f071a 100%);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.falling-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 150;
+    overflow: hidden;
+}
+
+.falling-item {
+    position: absolute;
+    top: -40px;
+    opacity: 0;
+    animation: fallDown linear infinite;
+    will-change: transform;
+    user-select: none;
+}
+
+@keyframes fallDown {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.85; }
+    50% { transform: translate3d(24px, 55vh, 0) rotate(180deg); }
+    90% { opacity: 0.75; }
+    100% { transform: translate3d(-20px, 110vh, 0) rotate(360deg); opacity: 0; }
+}
+
+#lock-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a0a1e 0%, #2d0b2d 100%);
+    z-index: 100;
+    padding: 20px;
+}
+
+.lock-box {
+    position: relative;
+    z-index: 200;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 105, 180, 0.25);
+    border-radius: 25px;
+    padding: 35px 25px;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.lock-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+.lock-box h2 { font-size: 22px; color: #ff85b3; margin-bottom: 8px; }
+.lock-box p { font-size: 14px; color: #d8c2d0; margin-bottom: 22px; }
+
+.pass-input {
+    width: 100%;
+    padding: 12px;
+    font-size: 22px;
+    text-align: center;
+    letter-spacing: 8px;
+    border-radius: 14px;
+    border: 2px solid rgba(255, 133, 179, 0.4);
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+.pass-input:focus { border-color: #ff4d88; }
+
+.unlock-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(45deg, #ff4d88, #ff1a66);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(255, 26, 102, 0.4);
+}
+
+.unlock-btn:active { transform: scale(0.97); }
+
+.error-msg { color: #ff6b6b; font-size: 13px; margin-top: 10px; min-height: 20px; }
+
+.shake { animation: shake 0.35s ease-in-out; }
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-10px); }
+}
+
+#main-content {
+    position: relative;
+    z-index: 200;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 40px 18px 60px;
+}
+
+.header { text-align: center; margin-bottom: 25px; }
+.header h1 { font-size: 38px; color: #ff85b3; text-shadow: 0 0 20px rgba(255, 77, 136, 0.6); margin-bottom: 6px; }
+.header .subtitle { font-size: 18px; color: #ffd1e1; }
+
+.counter-box {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 133, 179, 0.25);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.counter-title { font-size: 14px; color: #ffb3cd; margin-bottom: 12px; }
+.timer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.timer-item { background: rgba(0, 0, 0, 0.28); border-radius: 12px; padding: 10px 5px; }
+.timer-item span { display: block; font-size: 22px; font-weight: 800; color: #ff4d88; }
+.timer-item small { font-size: 12px; color: #e6d5df; }
+
+.letter-card {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 133, 179, 0.25);
+    border-radius: 24px;
+    padding: 30px 24px;
+    line-height: 2;
+    font-size: 17px;
+    color: #fdf4f7;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+    white-space: pre-line;
+}
+
+.letter-signature {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 133, 179, 0.25);
+    text-align: center;
+    font-weight: 700;
+    font-size: 19px;
+    color: #ff85b3;
+}
